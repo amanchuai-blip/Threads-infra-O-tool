@@ -96,7 +96,7 @@ if st.button("デプロイ（投稿生成） 🚀", type="primary"):
     else:
         try:
             genai.configure(api_key=api_key)
-            model = genai.GenerativeModel("models/gemini-2.5-flash")
+            model = genai.GenerativeModel("models/gemini-1.5-flash")
 
             target_theme = theme if theme else random.choice(random_themes)
             
@@ -137,5 +137,6 @@ if st.session_state.history:
                     st.info(post)
                 with col2:
                     st_copy_to_clipboard(post, "📋", key=f"hist_{i}_{j}")
+
 
 st.caption("Powered by Gemini 2.5 Flash")
